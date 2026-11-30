@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Me perdonas? 🥺💖</title>
+    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts tiernas y cursivas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuración de fuentes y estilos personalizados */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #fff8dc 100%);
+            overflow: hidden; /* Evita barras de desplazamiento cuando el botón salta o cae confeti */
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-cursive {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Animación suave de flotación para la tarjeta y elementos */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-3deg); }
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+            70% { transform: scale(1.05) translateY(-5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .animate-float-reverse {
+            animation: floatReverse 5s ease-in-out infinite;
+        }
+
+        .animate-heartbeat {
+            animation: pulseHeart 1.8s ease-in-out infinite;
+        }
+
+        .animate-pop {
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Efecto de brillo/burbuja en botones */
+        .btn-cute {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+        }
+
+        .btn-cute:active {
+            transform: scale(0.95);
+        }
+
+        /* Lluvia de emojis y confeti en la pantalla final */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 50;
+            animation: fallDown linear forwards;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Decoraciones de fondo */
+        .bg-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.65;
+            filter: drop-shadow(0 4px 6px rgba(255, 182, 193, 0.3));
+        }
+    </style>
+</head>
+<body class="min-h-screen w-screen flex items-center justify-center p-4 relative">
+
+    <!-- Contenedor de elementos tiernos flotando en el fondo -->
+    <div id="background-decorations" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- PANTALLA 1: Tarjeta Principal con la Pregunta -->
+    <main id="question-card" class="relative z-10 bg-white/90 backdrop-blur-md border-4 border-pink-200 rounded-[2.5rem] shadow-[0_20px_50px_rgba(255,105,180,0.25)] p-7 sm:p-10 max-w-md w-full text-center animate-pop">
+        
+        <!-- Pastelitos y corazoncitos decorativos en las esquinas de la tarjeta -->
+        <span class="absolute -top-6 -left-5 text-4xl sm:text-5xl animate-float select-none">🧁</span>
+        <span class="absolute -top-6 -right-5 text-4xl sm:text-5xl animate-float-reverse select-none">🍓</span>
+        <span class="absolute -bottom-5 -left-4 text-3xl sm:text-4xl animate-float-reverse select-none">🧸</span>
+        <span class="absolute -bottom-5 -right-4 text-3xl sm:text-4xl animate-float select-none">🍰</span>
+
+        <!-- Ilustración SVG tierna: Osito/Corazón con carita de ojitos llorosos -->
+        <div class="w-32 h-32 mx-auto mb-4 animate-float">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                <!-- Orejitas -->
+                <circle cx="52" cy="58" r="24" fill="#f9a8d4" stroke="#f472b6" stroke-width="5"/>
+                <circle cx="52" cy="58" r="12" fill="#fbcfe8"/>
+                <circle cx="148" cy="58" r="24" fill="#f9a8d4" stroke="#f472b6" stroke-width="5"/>
+                <circle cx="148" cy="58" r="12" fill="#fbcfe8"/>
+                
+                <!-- Carita redonda pastel -->
+                <circle cx="100" cy="108" r="68" fill="#ffe4e6" stroke="#f472b6" stroke-width="5"/>
+                
+                <!-- Chapitas rosadas -->
+                <ellipse cx="62" cy="122" rx="13" ry="8" fill="#fda4af" opacity="0.7"/>
+                <ellipse cx="138" cy="122" rx="13" ry="8" fill="#fda4af" opacity="0.7"/>
+                
+                <!-- Ojitos tiernos llorosos -->
+                <circle cx="74" cy="102" r="11" fill="#4a2535"/>
+                <circle cx="71" cy="98" r="4" fill="#ffffff"/>
+                <circle cx="78" cy="105" r="2" fill="#ffffff"/>
+                
+                <circle cx="126" cy="102" r="11" fill="#4a2535"/>
+                <circle cx="123" cy="98" r="4" fill="#ffffff"/>
+                <circle cx="130" cy="105" r="2" fill="#ffffff"/>
+
+                <!-- Lagrimitas -->
+                <path d="M62 112 Q57 122 62 127 Q67 122 62 112 Z" fill="#7dd3fc"/>
+                <path d="M138 112 Q133 122 138 127 Q143 122 138 112 Z" fill="#7dd3fc"/>
+                
+                <!-- Cejitas tristes -->
+                <path d="M62 85 Q74 80 83 87" fill="none" stroke="#831843" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M138 85 Q126 80 117 87" fill="none" stroke="#831843" stroke-width="3.5" stroke-linecap="round"/>
+                
+                <!-- Boquita tierna -->
+                <path d="M90 126 Q100 118 110 126" fill="none" stroke="#831843" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Corazoncito flotando arriba -->
+                <path d="M100 38 C95 28, 80 30, 80 42 C80 54, 100 64, 100 64 C100 64, 120 54, 120 42 C120 30, 105 28, 100 38 Z" fill="#fb7185"/>
+            </svg>
+        </div>
+
+        <!-- Título principal -->
+        <h1 class="font-cursive text-4xl sm:text-5xl text-pink-500 mb-3 drop-shadow-sm">
+            ¿Me perdonas?
+        </h1>
+        
+        <p class="text-pink-700/80 text-base sm:text-lg font-semibold mb-8 leading-relaxed">
+            Prometo portarme súper bien y darte muchos abracitos y pastelitos 🥺✨
+        </p>
+
+        <!-- Contenedor de botones -->
+        <div class="flex flex-wrap items-center justify-center gap-4 min-h-[64px]">
+            <!-- Botón SÍ -->
+            <button id="btn-yes" 
+                class="btn-cute bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-xl px-8 py-3.5 rounded-full shadow-[0_8px_20px_rgba(244,63,94,0.4)] border-2 border-pink-200 cursor-pointer z-20">
+                ¡Sí! 💖
+            </button>
+
+            <!-- Botón NO (se moverá por toda la pantalla al hacer clic/toque) -->
+            <button id="btn-no" 
+                class="btn-cute bg-rose-100 hover:bg-rose-200 text-rose-600 font-bold text-lg px-7 py-3.5 rounded-full shadow-md border-2 border-rose-300 cursor-pointer z-30">
+                No 😢
+            </button>
+        </div>
+    </main>
+
+    <!-- PANTALLA 2: Tarjeta de Celebración (Oculta inicialmente) -->
+    <section id="celebration-card" class="hidden relative z-20 bg-white/95 backdrop-blur-md border-4 border-rose-300 rounded-[2.5rem] shadow-[0_25px_60px_rgba(244,63,94,0.35)] p-8 sm:p-11 max-w-lg w-full text-center animate-pop">
+        
+        <!-- Decoraciones festivas alrededor de la tarjeta -->
+        <span class="absolute -top-7 left-1/2 -translate-x-1/2 text-5xl animate-heartbeat select-none">💖</span>
+        <span class="absolute -top-5 -left-5 text-4xl animate-float select-none">🧁</span>
+        <span class="absolute -top-5 -right-5 text-4xl animate-float-reverse select-none">🍩</span>
+        <span class="absolute -bottom-5 -left-5 text-4xl animate-float-reverse select-none">🍓</span>
+        <span class="absolute -bottom-5 -right-5 text-4xl animate-float select-none">🧸</span>
+
+        <!-- Corazón grande feliz con animación de latido -->
+        <div class="text-7xl sm:text-8xl mb-4 animate-heartbeat inline-block select-none">
+            🥰💞
+        </div>
+
+        <!-- Mensaje exacto solicitado -->
+        <h2 class="font-cursive text-3xl sm:text-5xl text-rose-500 leading-snug mb-5 drop-shadow-sm">
+            Perdón mi BB preciosa, no volverá a pasar
+        </h2>
+
+        <!-- Submensaje romántico -->
+        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-4 mb-6">
+            <p class="text-pink-700 font-bold text-base sm:text-lg">
+                ¡Eres lo más bonito de mi vida! Te quiero muchísimo 💕✨
+            </p>
+        </div>
+
+        <!-- Fila de dulcecitos y corazones -->
+        <div class="flex justify-center gap-3 text-2xl sm:text-3xl mb-6 select-none">
+            <span class="animate-bounce" style="animation-delay: 0s;">🍓</span>
+            <span class="animate-bounce" style="animation-delay: 0.1s;">💖</span>
+            <span class="animate-bounce" style="animation-delay: 0.2s;">🧁</span>
+            <span class="animate-bounce" style="animation-delay: 0.3s;">💝</span>
+            <span class="animate-bounce" style="animation-delay: 0.4s;">🍰</span>
+        </div>
+
+        <!-- Botón extra para lanzar más lluvia de amor -->
+        <button id="btn-more-love" 
+            class="btn-cute bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-base px-6 py-2.5 rounded-full shadow-md border-2 border-white cursor-pointer">
+            Mandar más besitos y pastelitos 😘🧁
+        </button>
+    </section>
+
+    <script>
+        // Referencias a los elementos del DOM
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const questionCard = document.getElementById('question-card');
+        const celebrationCard = document.getElementById('celebration-card');
+        const bgDecorations = document.getElementById('background-decorations');
+        const btnMoreLove = document.getElementById('btn-more-love');
+
+        // Frases tiernas y divertidas para cuando el botón "No" escapa
+        const noPhrases = [
+            "No 😢",
+            "¿Segura? 🥺",
+            "Piénsalo bien 💔",
+            "Nop, intenta otra vez 🍓",
+            "¡Ese botón no sirve! 🙈",
+            "Di que sí, porfis 🧁",
+            "¡Me atrapas si puedes! 🏃‍♂️💨",
+            "Mira el botón rosita 👉💖",
+            "¡No seas malita! 😭",
+            "Te doy un pastelito 🍰"
+        ];
+
+        let noClickCount = 0;
+        let yesScale = 1;
+
+        /**
+         * Genera decoraciones flotantes (corazones, cupcakes, fresas, estrellas) en el fondo
+         */
+        function createBackgroundDecorations() {
+            const cuteIcons = ['💖', '🧁', '🍓', '✨', '🌸', '🍰', '🧸', '💕', '🎀', '🍭'];
+            const totalItems = 24;
+
+            for (let i = 0; i < totalItems; i++) {
+                const item = document.createElement('div');
+                item.className = 'bg-deco select-none';
+                item.textContent = cuteIcons[i % cuteIcons.length];
+                
+                // Posición aleatoria en porcentaje
+                const left = Math.random() * 95;
+                const top = Math.random() * 95;
+                const size = Math.floor(Math.random() * 20) + 20; // entre 20px y 40px
+                const duration = (Math.random() * 3 + 3).toFixed(1);
+                const delay = (Math.random() * 2).toFixed(1);
+
+                item.style.left = `${left}%`;
+                item.style.top = `${top}%`;
+                item.style.fontSize = `${size}px`;
+                item.style.animation = `${i % 2 === 0 ? 'floatSlow' : 'floatReverse'} ${duration}s ease-in-out ${delay}s infinite`;
+
+                bgDecorations.appendChild(item);
+            }
+        }
+
+        /**
+         * Mueve el botón "No" a una posición aleatoria dentro de los límites visibles de la pantalla
+         */
+        function teleportNoButton(e) {
+            if (e) e.preventDefault();
+            
+            noClickCount++;
+
+            // Cambiar texto del botón "No" de forma divertida
+            btnNo.textContent = noPhrases[noClickCount % noPhrases.length];
+
+            // Hacer crecer sutilmente el botón "Sí" para hacerlo más tentador (máximo hasta 1.85x)
+            if (yesScale < 1.85) {
+                yesScale += 0.12;
+                btnYes.style.transform = `scale(${yesScale})`;
+            }
+
+            // Sacar el botón "No" de la tarjeta y posicionarlo fijo respecto a la ventana
+            if (btnNo.parentElement !== document.body) {
+                document.body.appendChild(btnNo);
+            }
+            btnNo.style.position = 'fixed';
+
+            // Breve efecto de desaparición antes de reaparecer en otro lado
+            btnNo.style.opacity = '0';
+            btnNo.style.transform = 'scale(0.5)';
+
+            setTimeout(() => {
+                // Obtener dimensiones actuales de la ventana y del botón
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                const btnRect = btnNo.getBoundingClientRect();
+                const btnWidth = btnRect.width || 120;
+                const btnHeight = btnRect.height || 50;
+
+                // Margen de seguridad para que nunca toque ni se salga de los bordes
+                const margin = 20;
+                const maxX = Math.max(margin, viewportWidth - btnWidth - margin);
+                const maxY = Math.max(margin, viewportHeight - btnHeight - margin);
+
+                // Calcular nuevas coordenadas aleatorias seguras
+                const randomX = Math.floor(Math.random() * (maxX - margin + 1)) + margin;
+                const randomY = Math.floor(Math.random() * (maxY - margin + 1)) + margin;
+
+                btnNo.style.left = `${randomX}px`;
+                btnNo.style.top = `${randomY}px`;
+                
+                // Reaparecer con animación tierna
+                btnNo.style.opacity = '1';
+                btnNo.style.transform = 'scale(1)';
+            }, 110);
+        }
+
+        /**
+         * Lanza una lluvia festiva de corazoncitos, pastelitos y brillos por toda la pantalla
+         */
+        function launchLoveConfetti(amount = 45) {
+            const celebrationItems = ['💖', '💕', '🧁', '🍓', '✨', '🌸', '💝', '🍰', '🥰', '🎀', '💗'];
+
+            for (let i = 0; i < amount; i++) {
+                setTimeout(() => {
+                    const drop = document.createElement('div');
+                    drop.className = 'falling-item';
+                    drop.textContent = celebrationItems[Math.floor(Math.random() * celebrationItems.length)];
+                    
+                    const startLeft = Math.random() * 96; // vw
+                    const size = Math.floor(Math.random() * 22) + 20; // 20px - 42px
+                    const duration = (Math.random() * 2.5 + 2.5).toFixed(2); // 2.5s - 5s
+
+                    drop.style.left = `${startLeft}vw`;
+                    drop.style.fontSize = `${size}px`;
+                    drop.style.animationDuration = `${duration}s`;
+
+                    document.body.appendChild(drop);
+
+                    // Limpiar el elemento del DOM cuando termine de caer
+                    setTimeout(() => {
+                        drop.remove();
+                    }, parseFloat(duration) * 1000 + 100);
+                }, i * 55);
+            }
+        }
+
+        /**
+         * Maneja la aceptación al presionar el botón "Sí"
+         */
+        function handleAccept() {
+            // Ocultar la tarjeta de pregunta y el botón "No" (esté donde esté)
+            questionCard.classList.add('hidden');
+            btnNo.classList.add('hidden');
+
+            // Mostrar la tarjeta de celebración
+            celebrationCard.classList.remove('hidden');
+
+            // Lanzar explosión inicial y lluvia continua suave
+            launchLoveConfetti(65);
+            setInterval(() => {
+                launchLoveConfetti(12);
+            }, 2500);
+        }
+
+        // Eventos para el botón "No" (funciona con clic en PC y toque en móvil)
+        btnNo.addEventListener('click', teleportNoButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita doble disparo en pantallas táctiles
+            teleportNoButton();
+        }, { passive: false });
+
+        // Eventos para el botón "Sí"
+        btnYes.addEventListener('click', handleAccept);
+
+        // Botón extra en la pantalla final para lanzar más lluvia de amor
+        btnMoreLove.addEventListener('click', () => launchLoveConfetti(40));
+
+        // Asegurar que si se redimensiona la ventana, el botón "No" no quede fuera
+        window.addEventListener('resize', () => {
+            if (btnNo.style.position === 'fixed' && !btnNo.classList.contains('hidden')) {
+                const maxX = Math.max(16, window.innerWidth - btnNo.offsetWidth - 16);
+                const maxY = Math.max(16, window.innerHeight - btnNo.offsetHeight - 16);
+                const currentLeft = parseFloat(btnNo.style.left) || 20;
+                const currentTop = parseFloat(btnNo.style.top) || 20;
+
+                if (currentLeft > maxX) btnNo.style.left = `${maxX}px`;
+                if (currentTop > maxY) btnNo.style.top = `${maxY}px`;
+            }
+        });
+
+        // Inicializar decoraciones de fondo al cargar
+        window.onload = function() {
+            createBackgroundDecorations();
+        };
+    </script>
+</body>
+</html>
