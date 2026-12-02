@@ -1,92 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>¿Me perdonas? 🥺💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perdóname, Michell 💖 | Para mi Monita de Bolsillo</title>
     <!-- Tailwind CSS para diseño responsivo y utilidades -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts tiernas y cursivas -->
+    <!-- Google Fonts: Tipografías dulces y elegantes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'script': ['"Dancing Script"', 'cursive'],
+                        'pacifico': ['"Pacifico"', 'cursive'],
+                        'sans': ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        softPink: '#FFE4EC',
+                        blush: '#FFB8D0',
+                        roseWarm: '#E86F96',
+                        lavender: '#EDE4FF',
+                        mint: '#E2F6EF',
+                        goldLight: '#F3D078',
+                        cocoa: '#5C4348',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        /* Configuración de fuentes y estilos personalizados */
+        /* Estilos personalizados para animaciones flotantes, texturas y detalles mágicos */
         body {
-            font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #fff8dc 100%);
-            overflow: hidden; /* Evita barras de desplazamiento cuando el botón salta o cae confeti */
-            user-select: none;
-            -webkit-user-select: none;
+            background: linear-gradient(135deg, #FFFDF7 0%, #FFE4EC 40%, #EDE4FF 80%, #E2F6EF 100%);
+            color: #5C4348;
+            overflow-x: hidden;
+            min-height: 100vh;
         }
 
-        .font-cursive {
-            font-family: 'Pacifico', cursive;
+        /* Patrón sutil de puntitos pastel en el fondo */
+        .bg-polka {
+            background-image: radial-gradient(#FFB8D0 1.2px, transparent 1.2px), radial-gradient(#D8C4FF 1.2px, #FFFDF7 1.2px);
+            background-size: 48px 48px;
+            background-position: 0 0, 24px 24px;
         }
 
-        /* Animación suave de flotación para la tarjeta y elementos */
+        /* Animación de flotación suave para libélulas y elementos decorativos */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-14px) rotate(4deg); }
         }
 
-        @keyframes floatReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(10px) rotate(-3deg); }
+        @keyframes flutterWings {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.65); }
         }
 
         @keyframes pulseHeart {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.12); }
+            50% { transform: scale(1.08); }
         }
 
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.6) translateY(20px); }
-            70% { transform: scale(1.05) translateY(-5px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .animate-float {
-            animation: floatSlow 4s ease-in-out infinite;
-        }
-
-        .animate-float-reverse {
-            animation: floatReverse 5s ease-in-out infinite;
-        }
-
-        .animate-heartbeat {
-            animation: pulseHeart 1.8s ease-in-out infinite;
-        }
-
-        .animate-pop {
-            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        /* Efecto de brillo/burbuja en botones */
-        .btn-cute {
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease;
-        }
-
-        .btn-cute:active {
-            transform: scale(0.95);
-        }
-
-        /* Lluvia de emojis y confeti en la pantalla final */
-        .falling-item {
-            position: fixed;
-            top: -50px;
-            pointer-events: none;
-            z-index: 50;
-            animation: fallDown linear forwards;
-        }
-
-        @keyframes fallDown {
+        @keyframes fallConfetti {
             0% {
                 transform: translateY(-10vh) rotate(0deg) scale(0.8);
-                opacity: 1;
-            }
-            85% {
                 opacity: 1;
             }
             100% {
@@ -95,290 +79,735 @@
             }
         }
 
-        /* Decoraciones de fondo */
-        .bg-deco {
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        .animate-float-delay {
+            animation: floatSlow 5.5s ease-in-out 1.5s infinite;
+        }
+
+        .wing-flutter {
+            transform-origin: center;
+            animation: flutterWings 0.25s ease-in-out infinite;
+        }
+
+        .animate-heartbeat {
+            animation: pulseHeart 2.2s ease-in-out infinite;
+        }
+
+        /* Efecto de tarjeta estilo carta de pastelería con borde festoneado / punteado */
+        .pastry-card {
+            background: rgba(255, 253, 247, 0.94);
+            backdrop-filter: blur(10px);
+            border: 2px dashed #FFB8D0;
+            box-shadow: 0 18px 40px -10px rgba(232, 111, 150, 0.18), 0 4px 12px rgba(92, 67, 72, 0.05);
+        }
+
+        /* Estilo de líneas de cuaderno suave dentro de la carta */
+        .letter-paper {
+            background-image: linear-gradient(transparent 95%, rgba(255, 184, 208, 0.35) 96%);
+            background-size: 100% 2.1rem;
+            line-height: 2.1rem;
+        }
+
+        /* Tarjetas interactivas de pastelitos (Flip / Reveal suave) */
+        .cupcake-box {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .cupcake-box:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .cupcake-box.revealed {
+            background: linear-gradient(145deg, #FFFDF7, #FFE4EC);
+            border-color: #E86F96;
+        }
+
+        /* Elementos de lluvia mágica */
+        .falling-item {
             position: fixed;
+            top: -50px;
+            z-index: 9999;
             pointer-events: none;
-            z-index: 0;
-            opacity: 0.65;
-            filter: drop-shadow(0 4px 6px rgba(255, 182, 193, 0.3));
+            user-select: none;
+            animation: fallConfetti linear forwards;
+        }
+
+        /* Botón dulce con brillo */
+        .btn-sweet {
+            background: linear-gradient(135deg, #FF8FB1 0%, #E86F96 100%);
+            box-shadow: 0 8px 20px rgba(232, 111, 150, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-sweet:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(232, 111, 150, 0.45);
+        }
+        .btn-sweet:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Botón adorable de WhatsApp para disculpa */
+        .btn-whatsapp-sweet {
+            background: linear-gradient(135deg, #34D399 0%, #10B981 55%, #059669 100%);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35), 0 0 0 3px rgba(255, 253, 247, 0.9), 0 0 0 5px #FFB8D0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-whatsapp-sweet:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.45), 0 0 0 3px rgba(255, 253, 247, 1), 0 0 0 6px #E86F96;
+        }
+        .btn-whatsapp-sweet:active {
+            transform: translateY(1px) scale(0.98);
         }
     </style>
 </head>
-<body class="min-h-screen w-screen flex items-center justify-center p-4 relative">
+<body class="bg-polka relative selection:bg-blush selection:text-cocoa">
 
-    <!-- Contenedor de elementos tiernos flotando en el fondo -->
-    <div id="background-decorations" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+    <!-- Contenedor para partículas flotantes ambientales -->
+    <div id="ambient-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
 
-    <!-- PANTALLA 1: Tarjeta Principal con la Pregunta -->
-    <main id="question-card" class="relative z-10 bg-white/90 backdrop-blur-md border-4 border-pink-200 rounded-[2.5rem] shadow-[0_20px_50px_rgba(255,105,180,0.25)] p-7 sm:p-10 max-w-md w-full text-center animate-pop">
-        
-        <!-- Pastelitos y corazoncitos decorativos en las esquinas de la tarjeta -->
-        <span class="absolute -top-6 -left-5 text-4xl sm:text-5xl animate-float select-none">🧁</span>
-        <span class="absolute -top-6 -right-5 text-4xl sm:text-5xl animate-float-reverse select-none">🍓</span>
-        <span class="absolute -bottom-5 -left-4 text-3xl sm:text-4xl animate-float-reverse select-none">🧸</span>
-        <span class="absolute -bottom-5 -right-4 text-3xl sm:text-4xl animate-float select-none">🍰</span>
+    <!-- Control flotante de Cajita Musical (Web Audio API) -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="music-toggle" onclick="toggleMusicBox()" 
+                class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream/90 backdrop-blur-md border-2 border-blush shadow-lg hover:bg-softPink transition-all text-sm font-semibold text-cocoa">
+            <span id="music-icon" class="text-lg">🎵</span>
+            <span id="music-label">Cajita Musical</span>
+        </button>
+    </div>
 
-        <!-- Ilustración SVG tierna: Osito/Corazón con carita de ojitos llorosos -->
-        <div class="w-32 h-32 mx-auto mb-4 animate-float">
-            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
-                <!-- Orejitas -->
-                <circle cx="52" cy="58" r="24" fill="#f9a8d4" stroke="#f472b6" stroke-width="5"/>
-                <circle cx="52" cy="58" r="12" fill="#fbcfe8"/>
-                <circle cx="148" cy="58" r="24" fill="#f9a8d4" stroke="#f472b6" stroke-width="5"/>
-                <circle cx="148" cy="58" r="12" fill="#fbcfe8"/>
-                
-                <!-- Carita redonda pastel -->
-                <circle cx="100" cy="108" r="68" fill="#ffe4e6" stroke="#f472b6" stroke-width="5"/>
-                
-                <!-- Chapitas rosadas -->
-                <ellipse cx="62" cy="122" rx="13" ry="8" fill="#fda4af" opacity="0.7"/>
-                <ellipse cx="138" cy="122" rx="13" ry="8" fill="#fda4af" opacity="0.7"/>
-                
-                <!-- Ojitos tiernos llorosos -->
-                <circle cx="74" cy="102" r="11" fill="#4a2535"/>
-                <circle cx="71" cy="98" r="4" fill="#ffffff"/>
-                <circle cx="78" cy="105" r="2" fill="#ffffff"/>
-                
-                <circle cx="126" cy="102" r="11" fill="#4a2535"/>
-                <circle cx="123" cy="98" r="4" fill="#ffffff"/>
-                <circle cx="130" cy="105" r="2" fill="#ffffff"/>
+    <!-- Contenido Principal -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12 sm:space-y-16">
 
-                <!-- Lagrimitas -->
-                <path d="M62 112 Q57 122 62 127 Q67 122 62 112 Z" fill="#7dd3fc"/>
-                <path d="M138 112 Q133 122 138 127 Q143 122 138 112 Z" fill="#7dd3fc"/>
-                
-                <!-- Cejitas tristes -->
-                <path d="M62 85 Q74 80 83 87" fill="none" stroke="#831843" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M138 85 Q126 80 117 87" fill="none" stroke="#831843" stroke-width="3.5" stroke-linecap="round"/>
-                
-                <!-- Boquita tierna -->
-                <path d="M90 126 Q100 118 110 126" fill="none" stroke="#831843" stroke-width="4" stroke-linecap="round"/>
-                
-                <!-- Corazoncito flotando arriba -->
-                <path d="M100 38 C95 28, 80 30, 80 42 C80 54, 100 64, 100 64 C100 64, 120 54, 120 42 C120 30, 105 28, 100 38 Z" fill="#fb7185"/>
-            </svg>
-        </div>
+        <!-- 1. PORTADA / ENCABEZADO PRINCIPAL -->
+        <header class="text-center space-y-5 pt-4">
+            <!-- Ilustración SVG combinada de Libélula, Monito tierno y Pastelito -->
+            <div class="flex justify-center items-center gap-4 sm:gap-8 mb-2">
+                <!-- Libélula SVG animada -->
+                <div class="animate-float w-16 h-16 sm:w-20 sm:h-20">
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-sm">
+                        <!-- Alas -->
+                        <g class="wing-flutter">
+                            <ellipse cx="32" cy="40" rx="22" ry="8" transform="rotate(-22 32 40)" fill="#D8C4FF" fill-opacity="0.75" stroke="#9F86C0" stroke-width="1.5"/>
+                            <ellipse cx="68" cy="40" rx="22" ry="8" transform="rotate(22 68 40)" fill="#D8C4FF" fill-opacity="0.75" stroke="#9F86C0" stroke-width="1.5"/>
+                            <ellipse cx="34" cy="54" rx="18" ry="6" transform="rotate(15 34 54)" fill="#BDE0FE" fill-opacity="0.75" stroke="#8ECAE6" stroke-width="1.5"/>
+                            <ellipse cx="66" cy="54" rx="18" ry="6" transform="rotate(-15 66 54)" fill="#BDE0FE" fill-opacity="0.75" stroke="#8ECAE6" stroke-width="1.5"/>
+                        </g>
+                        <!-- Cuerpo -->
+                        <rect x="47" y="34" width="6" height="44" rx="3" fill="#F3D078" stroke="#D4A359" stroke-width="1.5"/>
+                        <circle cx="50" cy="30" r="6" fill="#E86F96"/>
+                        <!-- Ojitos -->
+                        <circle cx="48" cy="28" r="1.5" fill="#FFF"/>
+                        <circle cx="52" cy="28" r="1.5" fill="#FFF"/>
+                        <!-- Destellos -->
+                        <circle cx="22" cy="25" r="2" fill="#F3D078"/>
+                        <circle cx="78" cy="28" r="2.5" fill="#FFB8D0"/>
+                    </svg>
+                </div>
 
-        <!-- Título principal -->
-        <h1 class="font-cursive text-4xl sm:text-5xl text-pink-500 mb-3 drop-shadow-sm">
-            ¿Me perdonas?
-        </h1>
-        
-        <p class="text-pink-700/80 text-base sm:text-lg font-semibold mb-8 leading-relaxed">
-            Prometo portarme súper bien y darte muchos abracitos y pastelitos 🥺✨
-        </p>
+                <!-- Monito Tierno SVG Central -->
+                <div class="animate-heartbeat w-24 h-24 sm:w-28 sm:h-28 bg-cream rounded-full p-2 shadow-md border-2 border-goldLight flex items-center justify-center">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <!-- Orejitas -->
+                        <circle cx="25" cy="62" r="16" fill="#A47148"/>
+                        <circle cx="25" cy="62" r="10" fill="#F3D5B5"/>
+                        <circle cx="95" cy="62" r="16" fill="#A47148"/>
+                        <circle cx="95" cy="62" r="10" fill="#F3D5B5"/>
+                        <!-- Cabeza -->
+                        <circle cx="60" cy="64" r="36" fill="#A47148"/>
+                        <!-- Cara interior corazón/suave -->
+                        <path d="M 36 56 C 36 42, 56 42, 60 52 C 64 42, 84 42, 84 56 C 84 74, 72 88, 60 88 C 48 88, 36 74, 36 56 Z" fill="#F3D5B5"/>
+                        <!-- Mechoncito -->
+                        <path d="M 55 29 Q 60 18 65 29" stroke="#A47148" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <!-- Ojitos tiernos -->
+                        <circle cx="48" cy="58" r="4.5" fill="#3D2B1F"/>
+                        <circle cx="46.5" cy="56.5" r="1.5" fill="#FFF"/>
+                        <circle cx="72" cy="58" r="4.5" fill="#3D2B1F"/>
+                        <circle cx="70.5" cy="56.5" r="1.5" fill="#FFF"/>
+                        <!-- Mejillas sonrojadas -->
+                        <ellipse cx="40" cy="67" rx="5" ry="3" fill="#FF8FB1" fill-opacity="0.7"/>
+                        <ellipse cx="80" cy="67" rx="5" ry="3" fill="#FF8FB1" fill-opacity="0.7"/>
+                        <!-- Sonrisa dulce -->
+                        <path d="M 53 71 Q 60 77 67 71" stroke="#5C4348" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Corazoncito en la cabeza -->
+                        <path d="M 60 22 C 57 18, 51 20, 54 25 L 60 30 L 66 25 C 69 20, 63 18, 60 22 Z" fill="#E86F96"/>
+                    </svg>
+                </div>
 
-        <!-- Contenedor de botones -->
-        <div class="flex flex-wrap items-center justify-center gap-4 min-h-[64px]">
-            <!-- Botón SÍ -->
-            <button id="btn-yes" 
-                class="btn-cute bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-xl px-8 py-3.5 rounded-full shadow-[0_8px_20px_rgba(244,63,94,0.4)] border-2 border-pink-200 cursor-pointer z-20">
-                ¡Sí! 💖
-            </button>
+                <!-- Pastelito SVG animado -->
+                <div class="animate-float-delay w-16 h-16 sm:w-20 sm:h-20">
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-sm">
+                        <!-- Base del cupcake -->
+                        <polygon points="26,56 74,56 66,86 34,86" fill="#F3D078" stroke="#D4A359" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="40" y1="56" x2="43" y2="86" stroke="#D4A359" stroke-width="1.5"/>
+                        <line x1="50" y1="56" x2="50" y2="86" stroke="#D4A359" stroke-width="1.5"/>
+                        <line x1="60" y1="56" x2="57" y2="86" stroke="#D4A359" stroke-width="1.5"/>
+                        <!-- Crema pastelera -->
+                        <path d="M 22 56 C 18 44, 32 38, 34 38 C 32 26, 48 22, 50 22 C 52 22, 68 26, 66 38 C 68 38, 82 44, 78 56 Z" fill="#FFE4EC" stroke="#E86F96" stroke-width="2"/>
+                        <!-- Chispitas de colores -->
+                        <circle cx="38" cy="45" r="2" fill="#9F86C0"/>
+                        <circle cx="52" cy="36" r="2" fill="#80ED99"/>
+                        <circle cx="62" cy="47" r="2" fill="#F3D078"/>
+                        <!-- Cereza arriba -->
+                        <circle cx="50" cy="18" r="6" fill="#E86F96"/>
+                        <path d="M 50 12 Q 55 6 60 9" stroke="#52B788" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
 
-            <!-- Botón NO (se moverá por toda la pantalla al hacer clic/toque) -->
-            <button id="btn-no" 
-                class="btn-cute bg-rose-100 hover:bg-rose-200 text-rose-600 font-bold text-lg px-7 py-3.5 rounded-full shadow-md border-2 border-rose-300 cursor-pointer z-30">
-                No 😢
-            </button>
-        </div>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-lavender/80 border border-purple-200 text-xs sm:text-sm font-semibold tracking-wide text-purple-800 shadow-sm">
+                ✨ Con todo mi corazón y arrepentimiento ✨
+            </div>
+
+            <h1 class="font-pacifico text-4xl sm:text-6xl text-roseWarm drop-shadow-sm leading-tight">
+                Perdóname, Michell 💖
+            </h1>
+
+            <p class="font-script text-2xl sm:text-4xl text-cocoa font-bold">
+                Para mi Monita de Bolsillo 🐒✨
+            </p>
+        </header>
+
+        <!-- 2. MENSAJE PRINCIPAL DE DISCULPA SINCERA (CARTA DE PASTELERÍA Y LIBÉLULAS) -->
+        <section class="pastry-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <!-- Adornos en las esquinas -->
+            <div class="absolute top-3 left-4 text-xl sm:text-2xl opacity-80 select-none">🧁</div>
+            <div class="absolute top-3 right-4 text-xl sm:text-2xl opacity-80 select-none">🦋</div>
+            <div class="absolute bottom-3 left-4 text-xl sm:text-2xl opacity-80 select-none">🐒</div>
+            <div class="absolute bottom-3 right-4 text-xl sm:text-2xl opacity-80 select-none">💌</div>
+
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="text-center border-b-2 border-softPink pb-4">
+                    <h2 class="font-script text-3xl sm:text-4xl text-roseWarm">
+                        Una cartita sincera desde el fondo de mi corazón...
+                    </h2>
+                </div>
+
+                <div class="letter-paper text-base sm:text-lg text-cocoa font-medium space-y-4 px-2 sm:px-4">
+                    <p>
+                        Querida <span class="font-bold text-roseWarm">Michell</span>, mi <span class="font-bold text-amber-700">monita de bolsillo</span>:
+                    </p>
+                    <p>
+                        Hoy escribo estas palabras con el corazón en la mano y un nudo en la garganta, porque me siento profundamente arrepentido por no haber estado pendiente para felicitarte en un momento tan importante y especial para ti. No hay excusa que valga cuando se trata de alguien que significa tanto en mi vida.
+                    </p>
+                    <p>
+                        Me duele haber fallado justo cuando merecías sentirte celebrada, acompañada y recordada. Eres una persona increíblemente valiosa, dulce como el mejor pastelito y llena de una luz tan mágica como el vuelo de una libélula.
+                    </p>
+                    <p>
+                        No sabes <span class="bg-softPink/70 px-1.5 py-0.5 rounded-md font-bold text-roseWarm">cuánto te extraño</span> y la inmensa falta que me haces cada día. Extraño tu alegría, tu forma única de ser, nuestras charlas y esa chispa tuya que hace que todo a mi alrededor sea más bonito.
+                    </p>
+                    <p>
+                        Te pido perdón con toda la humildad y el cariño del mundo. Dame la oportunidad de compensarte este descuido, de celebrarte como te mereces y de demostrarte cuánto te quiero y lo mucho que significas para mí.
+                    </p>
+                </div>
+
+                <div class="pt-4 text-right pr-4">
+                    <p class="font-script text-2xl sm:text-3xl text-roseWarm">
+                        Con todo mi amor y arrepentimiento,
+                    </p>
+                    <p class="text-sm sm:text-base font-bold text-cocoa/80 mt-1">
+                        Alguien que te extraña muchísimo 🐒💞
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN INTERACTIVA: RAZONES POR LAS QUE TE EXTRAÑO Y ME HACES FALTA -->
+        <section class="space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-pacifico text-2xl sm:text-4xl text-cocoa">
+                    Dulces razones por las que me haces falta 🧁✨
+                </h2>
+                <p class="text-sm sm:text-base text-cocoa/80 font-medium">
+                    Toca cada pastelito y libélula para descubrir lo mucho que te extraño...
+                </p>
+            </div>
+
+            <div id="cupcakes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Las tarjetas se generan dinámicamente con JS para máxima interactividad -->
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN: UN DULCE DETALLE PARA TI (INTERACCIÓN Y RESPUESTA) -->
+        <section class="pastry-card rounded-3xl p-6 sm:p-10 text-center space-y-6 bg-gradient-to-b from-cream to-softPink/40">
+            <div class="space-y-2">
+                <span class="text-4xl block animate-bounce">🐒🧁🦋</span>
+                <h2 class="font-pacifico text-2xl sm:text-4xl text-roseWarm">
+                    Un dulce detalle para ti, Michell
+                </h2>
+                <p class="text-base sm:text-lg text-cocoa/90 max-w-xl mx-auto font-medium">
+                    Prometo compensarte con muchos pastelitos, abrazos apretaditos y estar siempre atento a cada momento especial de tu vida.
+                </p>
+            </div>
+
+            <!-- Botones de acción mágica -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
+                <button onclick="triggerMagicCelebration('forgive')" 
+                        class="btn-sweet w-full sm:w-auto px-7 py-4 rounded-full text-white font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <span>💖 Aceptar disculpa y recibir abrazos</span>
+                </button>
+                <button onclick="triggerMagicCelebration('hug')" 
+                        class="w-full sm:w-auto px-7 py-4 rounded-full bg-mint hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-bold text-base sm:text-lg shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🐒 Enviar un abrazo de monita</span>
+                </button>
+            </div>
+
+            <!-- Botón Principal Destacado de Disculpa hacia WhatsApp (+51980246587) -->
+            <div class="pt-4 max-w-lg mx-auto space-y-2">
+                <p class="text-xs sm:text-sm font-bold text-roseWarm tracking-wide">
+                    🦋 Toca aquí para ir directo a mi chat y aceptar mi disculpa 🧁
+                </p>
+                <a href="https://wa.me/51980246587?text=Hola%20mi%20amor,%20vi%20tu%20p%C3%A1gina%20de%20disculpas...%20%F0%9F%90%B5%F0%9F%A7%81%E2%9C%A8"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="triggerMagicCelebration('forgive')"
+                   class="btn-whatsapp-sweet w-full px-6 py-4 rounded-full text-white font-bold text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer group">
+                    <!-- Ícono SVG de WhatsApp -->
+                    <span class="bg-white/20 p-2 rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform">
+                        <svg class="w-6 h-6 fill-current text-white" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                    </span>
+                    <span class="leading-tight">Perdonarte en WhatsApp 🐒🧁</span>
+                    <span class="text-xl animate-bounce">🦋</span>
+                </a>
+            </div>
+
+            <!-- Contenedor de Mensaje Final Tierno (se muestra al interactuar) -->
+            <div id="final-celebration-box" class="hidden transition-all duration-500 transform scale-95 opacity-0 max-w-xl mx-auto mt-6 p-6 rounded-2xl bg-cream border-2 border-goldLight shadow-inner space-y-4">
+                <div class="text-3xl">🎉🦋🧁🐒💖</div>
+                <h3 id="celebration-title" class="font-script text-3xl text-roseWarm font-bold">
+                    ¡Gracias por ser tan especial, mi monita de bolsillo!
+                </h3>
+                <p id="celebration-text" class="text-cocoa font-medium text-base">
+                    Me haces la persona más feliz del mundo. Te extraño un montón y ya quiero verte para darte tu pastelito y un abrazo gigante.
+                </p>
+
+                <!-- Formulario tierno para dejar una respuesta o copiar mensajito de vuelta -->
+                <div class="pt-3 border-t border-softPink space-y-3 text-left">
+                    <label for="michell-reply" class="block text-sm font-bold text-cocoa">
+                        💌 ¿Quieres escribirme unas palabritas de vuelta, Michell?
+                    </label>
+                    <textarea id="michell-reply" rows="2" 
+                              placeholder="Escribe aquí lo que quieras decirme (ej. Te perdono, pero me debes un pastelito 🧁)..."
+                              class="w-full p-3 rounded-xl border-2 border-blush bg-white/90 focus:outline-none focus:border-roseWarm text-sm text-cocoa"></textarea>
+                    <div class="flex flex-wrap gap-2 justify-end">
+                        <button onclick="copyReplyMessage()" 
+                                class="px-4 py-2 rounded-full bg-lavender hover:bg-purple-200 text-purple-900 font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+                            <span>📋 Copiar respuesta para enviármela</span>
+                        </button>
+                        <a href="https://wa.me/51980246587?text=Hola%20mi%20amor,%20vi%20tu%20p%C3%A1gina%20de%20disculpas...%20%F0%9F%90%B5%F0%9F%A7%81%E2%9C%A8"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
+                            <span>💬 Abrir chat de WhatsApp</span>
+                        </a>
+                    </div>
+                    <p id="copy-feedback" class="hidden text-xs font-bold text-emerald-700 text-right">
+                        ¡Listo! Mensaje copiado al portapapeles 💖 Ya puedes pegarlo en nuestro chat.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pie de página tierno -->
+        <footer class="text-center text-xs sm:text-sm text-cocoa/70 pb-6 space-y-1">
+            <p>Hecho con todo el cariño del universo exclusivamente para <strong class="text-roseWarm">Michell</strong> 🦋🧁🐒</p>
+            <p>Siempre serás mi monita de bolsillo favorita ✨</p>
+        </footer>
+
     </main>
 
-    <!-- PANTALLA 2: Tarjeta de Celebración (Oculta inicialmente) -->
-    <section id="celebration-card" class="hidden relative z-20 bg-white/95 backdrop-blur-md border-4 border-rose-300 rounded-[2.5rem] shadow-[0_25px_60px_rgba(244,63,94,0.35)] p-8 sm:p-11 max-w-lg w-full text-center animate-pop">
-        
-        <!-- Decoraciones festivas alrededor de la tarjeta -->
-        <span class="absolute -top-7 left-1/2 -translate-x-1/2 text-5xl animate-heartbeat select-none">💖</span>
-        <span class="absolute -top-5 -left-5 text-4xl animate-float select-none">🧁</span>
-        <span class="absolute -top-5 -right-5 text-4xl animate-float-reverse select-none">🍩</span>
-        <span class="absolute -bottom-5 -left-5 text-4xl animate-float-reverse select-none">🍓</span>
-        <span class="absolute -bottom-5 -right-5 text-4xl animate-float select-none">🧸</span>
-
-        <!-- Corazón grande feliz con animación de latido -->
-        <div class="text-7xl sm:text-8xl mb-4 animate-heartbeat inline-block select-none">
-            🥰💞
-        </div>
-
-        <!-- Mensaje exacto solicitado -->
-        <h2 class="font-cursive text-3xl sm:text-5xl text-rose-500 leading-snug mb-5 drop-shadow-sm">
-            Perdón mi BB preciosa, no volverá a pasar
-        </h2>
-
-        <!-- Submensaje romántico -->
-        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-4 mb-6">
-            <p class="text-pink-700 font-bold text-base sm:text-lg">
-                ¡Eres lo más bonito de mi vida! Te quiero muchísimo 💕✨
-            </p>
-        </div>
-
-        <!-- Fila de dulcecitos y corazones -->
-        <div class="flex justify-center gap-3 text-2xl sm:text-3xl mb-6 select-none">
-            <span class="animate-bounce" style="animation-delay: 0s;">🍓</span>
-            <span class="animate-bounce" style="animation-delay: 0.1s;">💖</span>
-            <span class="animate-bounce" style="animation-delay: 0.2s;">🧁</span>
-            <span class="animate-bounce" style="animation-delay: 0.3s;">💝</span>
-            <span class="animate-bounce" style="animation-delay: 0.4s;">🍰</span>
-        </div>
-
-        <!-- Botón extra para lanzar más lluvia de amor -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
-                class="btn-cute w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-500 hover:from-emerald-500 hover:to-green-600 text-white font-bold text-base px-6 py-3 rounded-full shadow-[0_8px_20px_rgba(16,185,129,0.35)] border-2 border-white cursor-pointer">
-                Confirmar por WhatsApp 💚💬
-            </a>
-
-            <button id="btn-more-love" 
-                class="btn-cute w-full sm:w-auto bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-base px-6 py-3 rounded-full shadow-md border-2 border-white cursor-pointer">
-                Más besitos 😘🧁
-            </button>
-        </div>
-
-        <!-- Indicador discreto y tierno del estado de envío -->
-        <p id="email-status-badge" class="mt-4 text-xs sm:text-sm font-semibold text-pink-500/90 bg-pink-50/80 border border-pink-200/80 rounded-full py-1.5 px-4 inline-block transition-all duration-300">
-            💚 Abriendo WhatsApp para avisarte con amor...
-        </p>
-    </section>
-
     <script>
-        // =========================================================================
-        // 💌 CONFIGURACIÓN DE CONTACTO (WHATSAPP PERÚ + CORREO DE RESPALDO)
-        // =========================================================================
-        const TELEFONO_WHATSAPP = "51980246587";
-        const TU_CORREO = "juannoteno32@gmail.com";
-
-        // Referencias a los elementos del DOM
-        const btnYes = document.getElementById('btn-yes');
-        const btnNo = document.getElementById('btn-no');
-        const questionCard = document.getElementById('question-card');
-        const celebrationCard = document.getElementById('celebration-card');
-        const bgDecorations = document.getElementById('background-decorations');
-        const btnMoreLove = document.getElementById('btn-more-love');
-        const btnWhatsapp = document.getElementById('btn-whatsapp');
-        const emailStatusBadge = document.getElementById('email-status-badge');
-
-        // Frases tiernas y divertidas para cuando el botón "No" escapa
-        const noPhrases = [
-            "No 😢",
-            "¿Segura? 🥺",
-            "Piénsalo bien 💔",
-            "Nop, intenta otra vez 🍓",
-            "¡Ese botón no sirve! 🙈",
-            "Di que sí, porfis 🧁",
-            "¡Me atrapas si puedes! 🏃‍♂️💨",
-            "Mira el botón rosita 👉💖",
-            "¡No seas malita! 😭",
-            "Te doy un pastelito 🍰"
+        // ==========================================
+        // 1. DATOS DE LOS PASTELITOS INTERACTIVOS
+        // ==========================================
+        const sweetReasons = [
+            {
+                icon: "🧁",
+                badge: "Pastelito de Fresa",
+                title: "Tu sonrisa ilumina todo",
+                message: "Cuando no estás cerca, siento que al día le falta su toque más dulce. Extraño verte sonreír y escuchar tu risa contagiosa."
+            },
+            {
+                icon: "🐒",
+                badge: "Monita de Bolsillo",
+                title: "Mi compañía favorita",
+                message: "Eres mi monita de bolsillo; siempre quiero llevarte conmigo en mis pensamientos y compartir cada pequeño detalle de mi día contigo."
+            },
+            {
+                icon: "🦋",
+                badge: "Libélula Mágica",
+                title: "Tu esencia única",
+                message: "Como una libélula llena de luz y libertad, tienes una forma hermosa de ver la vida que admiro muchísimo y me hace demasiada falta."
+            },
+            {
+                icon: "🍰",
+                badge: "Pastelito de Vainilla",
+                title: "Tu ternura infinita",
+                message: "Extraño tu cariño, tu calidez y esa manera tan especial que tienes de hacerme sentir en casa con solo unas palabras."
+            },
+            {
+                icon: "🌸",
+                badge: "Dulce Arrepentimiento",
+                title: "Mereces lo mejor siempre",
+                message: "Me arrepiento tanto de no haber estado ahí para felicitarte a tiempo. Prometo compensarlo y celebrar cada logro tuyo como se merece."
+            },
+            {
+                icon: "💖",
+                badge: "Corazón de Caramelo",
+                title: "Te extraño a cada instante",
+                message: "No importa cuántas horas pasen, siempre hay un espacio en mi corazón que lleva tu nombre, Michell. ¡Me haces mucha falta!"
+            }
         ];
 
-        let noClickCount = 0;
-        let yesScale = 1;
+        // Renderizar las tarjetas interactivas de pastelitos
+        function renderCupcakes() {
+            const grid = document.getElementById('cupcakes-grid');
+            grid.innerHTML = '';
 
-        /**
-         * Construye el enlace oficial de WhatsApp con el mensaje romántico codificado
-         */
-        function getWhatsAppUrl() {
-            const intentoTexto = noClickCount === 1 ? "1 vez" : `${noClickCount} veces`;
-            const message = `¡Has sido perdonado! 💖🧁 Perdón mi BB preciosa, no volverá a pasar 🥰✨ (Intentó decir que no ${intentoTexto})`;
-            return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            sweetReasons.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'cupcake-box pastry-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between min-h-[190px] relative select-none';
+                card.onclick = () => toggleCupcakeCard(card, index);
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-softPink text-roseWarm">
+                            ${item.badge}
+                        </span>
+                        <span class="text-3xl transition-transform duration-300 icon-bounce">${item.icon}</span>
+                    </div>
+                    
+                    <div class="my-3 text-center state-closed">
+                        <p class="font-script text-2xl text-cocoa font-bold">${item.title}</p>
+                        <p class="text-xs text-roseWarm font-semibold mt-2 animate-pulse">✨ Toca para abrir este pastelito ✨</p>
+                    </div>
+
+                    <div class="my-2 hidden state-open text-left space-y-1.5">
+                        <p class="font-bold text-roseWarm text-sm">${item.title}</p>
+                        <p class="text-sm text-cocoa leading-relaxed font-medium">${item.message}</p>
+                    </div>
+
+                    <div class="text-right text-xs text-cocoa/50 font-semibold">
+                        #${index + 1} Para Michell
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
         }
 
-        /**
-         * Envía la notificación automática silenciosa por correo vía FormSubmit.co como respaldo
-         */
-        async function sendForgivenessEmailBackup() {
-            const now = new Date();
-            const formattedDate = now.toLocaleString('es-PE', {
-                dateStyle: 'full',
-                timeStyle: 'medium'
-            });
+        // Alternar estado abierto/cerrado de cada pastelito con sonido suave si la cajita musical está activa
+        function toggleCupcakeCard(cardElement, index) {
+            const closedView = cardElement.querySelector('.state-closed');
+            const openView = cardElement.querySelector('.state-open');
+            const icon = cardElement.querySelector('.icon-bounce');
+            const isRevealed = cardElement.classList.contains('revealed');
 
-            const payload = {
-                _subject: "¡Has sido perdonado! 💖🧁",
-                mensaje: "¡Felicidades Juan! Tu BB preciosa acaba de presionar 'Sí' y te ha perdonado. 💖✨",
-                intentos_en_no: `${noClickCount} ${noClickCount === 1 ? 'vez' : 'veces'}`,
-                fecha_hora: formattedDate,
-                _captcha: "false"
+            if (!isRevealed) {
+                cardElement.classList.add('revealed');
+                closedView.classList.add('hidden');
+                openView.classList.remove('hidden');
+                icon.style.transform = 'scale(1.25) rotate(10deg)';
+                playChimeNote(523.25 + (index * 65)); // Nota dulce al abrir
+                spawnMiniBurst(cardElement);
+            } else {
+                cardElement.classList.remove('revealed');
+                openView.classList.add('hidden');
+                closedView.classList.remove('hidden');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            }
+        }
+
+        // ==========================================
+        // 2. LLUVIA MÁGICA DE LIBÉLULAS, MONITOS Y PASTELITOS
+        // ==========================================
+        const magicEmojis = ['🦋', '🧁', '🐒', '💖', '🍰', '✨', '🌸', '🍓'];
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+            item.textContent = magicEmojis[Math.floor(Math.random() * magicEmojis.length)];
+            
+            const startLeft = Math.random() * 96;
+            const duration = 3 + Math.random() * 3.5;
+            const size = 22 + Math.random() * 20;
+
+            item.style.left = `${startLeft}vw`;
+            item.style.fontSize = `${size}px`;
+            item.style.animationDuration = `${duration}s`;
+
+            document.body.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+
+        function triggerMagicCelebration(type) {
+            // Lanzar lluvia intensa de elementos tiernos
+            for (let i = 0; i < 45; i++) {
+                setTimeout(createFallingItem, i * 75);
+            }
+
+            // Tocar acorde dulce
+            playCelebrationChord();
+
+            // Mostrar el cuadro de mensaje final
+            const box = document.getElementById('final-celebration-box');
+            const title = document.getElementById('celebration-title');
+            const text = document.getElementById('celebration-text');
+
+            if (type === 'forgive') {
+                title.textContent = "¡Gracias por perdonarme, Michell! 💖🦋";
+                text.textContent = "Prometo cuidar cada detalle, estar siempre pendiente de ti y consentir a mi monita de bolsillo con muchos pastelitos y cariño. ¡Te extraño muchísimo!";
+            } else {
+                title.textContent = "¡Abrazote gigante recibido y devuelto! 🐒💞";
+                text.textContent = "Ese abrazo de mi monita de bolsillo es lo que más necesitaba en el mundo. Te extraño cada segundo y te debo una tarde llena de pastelitos.";
+            }
+
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 50);
+        }
+
+        // Pequeño destello al tocar una tarjeta
+        function spawnMiniBurst(el) {
+            const rect = el.getBoundingClientRect();
+            for (let i = 0; i < 5; i++) {
+                const spark = document.createElement('div');
+                spark.textContent = ['✨', '💖', '🦋'][i % 3];
+                spark.style.position = 'fixed';
+                spark.style.left = `${rect.left + rect.width / 2 + (Math.random() * 60 - 30)}px`;
+                spark.style.top = `${rect.top + rect.height / 2}px`;
+                spark.style.pointerEvents = 'none';
+                spark.style.zIndex = '100';
+                spark.style.transition = 'all 0.8s ease-out';
+                spark.style.fontSize = '18px';
+                document.body.appendChild(spark);
+
+                requestAnimationFrame(() => {
+                    spark.style.transform = `translate(${Math.random() * 80 - 40}px, -60px) scale(1.3)`;
+                    spark.style.opacity = '0';
+                });
+
+                setTimeout(() => spark.remove(), 850);
+            }
+        }
+
+        // Copiar respuesta al portapapeles (usando execCommand por compatibilidad en iframes)
+        function copyReplyMessage() {
+            const textarea = document.getElementById('michell-reply');
+            const feedback = document.getElementById('copy-feedback');
+            
+            if (!textarea.value.trim()) {
+                textarea.value = "Te perdono 💖 pero me debes muchos pastelitos y abrazos, atte: tu monita de bolsillo 🐒🧁";
+            }
+
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 4000);
+            } catch (err) {
+                console.error('No se pudo copiar:', err);
+            }
+        }
+
+        // ==========================================
+        // 3. ELEMENTOS AMBIENTALES FLOTANTES EN EL FONDO
+        // ==========================================
+        function initAmbientDecorations() {
+            const container = document.getElementById('ambient-bg');
+            const decorIcons = ['🦋', '🧁', '🐒', '✨', '🌸'];
+            
+            for (let i = 0; i < 14; i++) {
+                const span = document.createElement('span');
+                span.textContent = decorIcons[i % decorIcons.length];
+                span.className = i % 2 === 0 ? 'animate-float' : 'animate-float-delay';
+                span.style.position = 'absolute';
+                span.style.left = `${(i * 7.3) % 95}%`;
+                span.style.top = `${(i * 13.7) % 92}%`;
+                span.style.fontSize = `${18 + (i % 3) * 8}px`;
+                span.style.opacity = '0.22';
+                container.appendChild(span);
+            }
+        }
+
+        // ==========================================
+        // 4. CAJITA MUSICAL SUAVE (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+
+        // Melodía dulce estilo cajita musical (notas en Hz)
+        const lullabyMelody = [
+            { freq: 523.25, dur: 0.45 }, // C5
+            { freq: 659.25, dur: 0.45 }, // E5
+            { freq: 783.99, dur: 0.45 }, // G5
+            { freq: 659.25, dur: 0.45 }, // E5
+            { freq: 698.46, dur: 0.45 }, // F5
+            { freq: 880.00, dur: 0.45 }, // A5
+            { freq: 783.99, dur: 0.90 }, // G5
+            { freq: 659.25, dur: 0.45 }, // E5
+            { freq: 587.33, dur: 0.45 }, // D5
+            { freq: 659.25, dur: 0.45 }, // E5
+            { freq: 523.25, dur: 0.90 }, // C5
+        ];
+        let noteStep = 0;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playMusicBoxNote(freq, duration) {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Envolvente suave de campanita / cajita musical
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.65);
+        }
+
+        function playChimeNote(freq) {
+            initAudioContext();
+            playMusicBoxNote(freq, 0.35);
+        }
+
+        function playCelebrationChord() {
+            initAudioContext();
+            [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+                setTimeout(() => playMusicBoxNote(f, 0.7), idx * 90);
+            });
+        }
+
+        // Actualiza el estado visual del botón flotante de la cajita musical
+        function updateMusicButtonUI(playing) {
+            const btn = document.getElementById('music-toggle');
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+
+            if (playing) {
+                icon.textContent = '🎶';
+                label.textContent = 'Pausar melodía';
+                btn.classList.add('bg-softPink', 'border-roseWarm');
+            } else {
+                icon.textContent = '🎵';
+                label.textContent = 'Reanudar melodía';
+                btn.classList.remove('bg-softPink', 'border-roseWarm');
+            }
+        }
+
+        // Inicia el bucle de notas de la cajita musical
+        function startMusicSequence() {
+            initAudioContext();
+            isPlayingMusic = true;
+            updateMusicButtonUI(true);
+
+            if (musicInterval) clearInterval(musicInterval);
+            noteStep = 0;
+
+            const playNext = () => {
+                if (!isPlayingMusic) return;
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                if (audioCtx && audioCtx.state === 'running') {
+                    const note = lullabyMelody[noteStep % lullabyMelody.length];
+                    playMusicBoxNote(note.freq, note.dur);
+                    noteStep++;
+                }
             };
 
-            try {
-                await fetch(`https://formsubmit.co/ajax/${TU_CORREO}`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify(payload)
-                });
-            } catch (error) {
-                console.warn("Respaldo de correo silencioso:", error);
+            playNext();
+            musicInterval = setInterval(playNext, 580);
+        }
+
+        function toggleMusicBox() {
+            if (!isPlayingMusic) {
+                startMusicSequence();
+            } else {
+                isPlayingMusic = false;
+                clearInterval(musicInterval);
+                musicInterval = null;
+                updateMusicButtonUI(false);
             }
         }
 
-        /**
-         * Maneja la aceptación al presionar el botón "Sí"
-         */
-        function handleAccept() {
-            // Ocultar la tarjeta de pregunta y el botón "No" (esté donde esté)
-            questionCard.classList.add('hidden');
-            btnNo.classList.add('hidden');
+        // Intenta iniciar la música al abrir la página y configura respaldo ante bloqueo de autoplay
+        function setupAutoplayMusic() {
+            startMusicSequence();
 
-            // Preparar enlace directo de WhatsApp en el botón prominente
-            const whatsappUrl = getWhatsAppUrl();
-            btnWhatsapp.href = whatsappUrl;
-
-            // Mostrar la tarjeta de celebración
-            celebrationCard.classList.remove('hidden');
-
-            // Enviar respaldo silencioso por correo
-            sendForgivenessEmailBackup();
-
-            // Lanzar explosión inicial y lluvia continua suave
-            launchLoveConfetti(65);
-            setInterval(() => {
-                launchLoveConfetti(12);
-            }, 2500);
-
-            // Abrir automáticamente WhatsApp después de 1.8 segundos para dejar ver la animación
-            setTimeout(() => {
-                emailStatusBadge.textContent = "💚 ¡Listo! Toca el botón verde si no se abrió WhatsApp ✨";
-                const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-                if (!popup || popup.closed || typeof popup.closed === 'undefined') {
-                    window.location.href = whatsappUrl;
+            const unlockEvents = ['click', 'touchstart', 'keydown', 'scroll'];
+            const unlockAudioOnFirstGesture = (e) => {
+                // Si el usuario tocó directamente el botón de música, su propio handler gestiona el estado
+                if (e.target && e.target.closest('#music-toggle')) {
+                    cleanupUnlockListeners();
+                    return;
                 }
-            }, 1800);
+
+                if (isPlayingMusic) {
+                    initAudioContext();
+                    if (audioCtx && audioCtx.state === 'running') {
+                        // Tocar inmediatamente una nota suave si aún no había sonado por bloqueo
+                        if (noteStep === 0) {
+                            const note = lullabyMelody[0];
+                            playMusicBoxNote(note.freq, note.dur);
+                            noteStep = 1;
+                        }
+                        cleanupUnlockListeners();
+                    }
+                } else {
+                    cleanupUnlockListeners();
+                }
+            };
+
+            const cleanupUnlockListeners = () => {
+                unlockEvents.forEach(evt => {
+                    window.removeEventListener(evt, unlockAudioOnFirstGesture, { passive: true });
+                });
+            };
+
+            unlockEvents.forEach(evt => {
+                window.addEventListener(evt, unlockAudioOnFirstGesture, { passive: true });
+            });
         }
 
-        // Eventos para el botón "No" (funciona con clic en PC y toque en móvil)
-        btnNo.addEventListener('click', teleportNoButton);
-        btnNo.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // Evita doble disparo en pantallas táctiles
-            teleportNoButton();
-        }, { passive: false });
-
-        // Eventos para el botón "Sí"
-        btnYes.addEventListener('click', handleAccept);
-
-        // Botón extra en la pantalla final para lanzar más lluvia de amor
-        btnMoreLove.addEventListener('click', () => launchLoveConfetti(40));
-
-        // Asegurar que si se redimensiona la ventana, el botón "No" no quede fuera
-        window.addEventListener('resize', () => {
-            if (btnNo.style.position === 'fixed' && !btnNo.classList.contains('hidden')) {
-                const maxX = Math.max(16, window.innerWidth - btnNo.offsetWidth - 16);
-                const maxY = Math.max(16, window.innerHeight - btnNo.offsetHeight - 16);
-                const currentLeft = parseFloat(btnNo.style.left) || 20;
-                const currentTop = parseFloat(btnNo.style.top) || 20;
-
-                if (currentLeft > maxX) btnNo.style.left = `${maxX}px`;
-                if (currentTop > maxY) btnNo.style.top = `${maxY}px`;
-            }
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCupcakes();
+            initAmbientDecorations();
+            setupAutoplayMusic();
         });
 
-        // Inicializar decoraciones de fondo al cargar
-        window.onload = function() {
-            createBackgroundDecorations();
-        };
+        window.addEventListener('load', () => {
+            if (isPlayingMusic && audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        });
     </script>
 </body>
 </html>
